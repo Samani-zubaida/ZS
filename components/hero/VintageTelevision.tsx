@@ -226,15 +226,15 @@ export function VintageTelevision() {
         Click the dials to change channel.
       </p>
 
-      {/* Compact control row with locked channel label width so controls never shift */}
-      <div className="pointer-events-auto mt-3 flex max-w-full flex-wrap items-center justify-center gap-3 rounded-full border border-[#242424]/14 bg-[#E7E4DE]/75 px-4 py-2">
-        {/* ON AIR / STANDBY indicator & active channel name */}
+      {/* Compact single-line toolbar controller centered below TV */}
+      <div className="no-scrollbar pointer-events-auto mt-2.5 inline-flex max-w-full flex-nowrap items-center justify-center gap-1.5 overflow-x-auto rounded-full border border-[#242424]/15 bg-[#E7E4DE]/80 px-2 py-1 sm:gap-2 sm:px-3 sm:py-1">
+        {/* ON AIR / OFF indicator & active channel name */}
         <div
           aria-live="polite"
-          className="flex items-center gap-2 font-mono text-xs text-[#242424]"
+          className="flex shrink-0 items-center gap-1.5 font-mono text-[10px] text-[#242424] sm:text-[11px]"
         >
           <span
-            className={`inline-flex w-[58px] shrink-0 items-center justify-center gap-1.5 rounded-full px-2 py-0.5 text-[10px] font-semibold tracking-wider transition-colors duration-200 ${
+            className={`inline-flex h-5 w-[50px] shrink-0 items-center justify-center gap-1 whitespace-nowrap rounded-full px-1.5 text-[8.5px] font-semibold leading-none tracking-wider transition-colors duration-200 sm:w-[54px] sm:text-[9px] ${
               isPoweredOn
                 ? "bg-[#A30D25] text-[#F0EAD2]"
                 : "bg-[#242424]/20 text-[#242424]/75"
@@ -242,13 +242,13 @@ export function VintageTelevision() {
           >
             <span
               aria-hidden="true"
-              className={`h-1.5 w-1.5 rounded-full ${
+              className={`h-1.5 w-1.5 shrink-0 rounded-full ${
                 isPoweredOn ? "bg-[#F0EAD2]" : "bg-[#242424]/50"
               }`}
             />
             <span>{isPoweredOn ? "ON AIR" : "OFF"}</span>
           </span>
-          <span className="inline-block w-[132px] shrink-0 truncate text-left font-semibold text-[#242424]">
+          <span className="inline-block w-[96px] shrink-0 truncate whitespace-nowrap text-left font-semibold text-[#242424] sm:w-[116px]">
             {isPoweredOn
               ? `${currentChannel.channelNumber} · ${currentChannel.label}`
               : "Standby"}
@@ -257,14 +257,14 @@ export function VintageTelevision() {
 
         <span
           aria-hidden="true"
-          className="hidden h-4 w-px bg-[#242424]/15 sm:block"
+          className="hidden h-3.5 w-px shrink-0 bg-[#242424]/15 sm:block"
         />
 
         {/* Channel dots */}
         <div
           role="group"
           aria-label="Channel indicators"
-          className="flex items-center gap-1.5"
+          className="flex shrink-0 items-center gap-0.5 sm:gap-1"
         >
           {TV_CHANNELS.map((ch, idx) => {
             const active = isPoweredOn && idx === channelIndex;
@@ -275,7 +275,7 @@ export function VintageTelevision() {
                 onClick={() => selectChannel(idx)}
                 aria-label={`${ch.channelNumber}: ${ch.label}`}
                 aria-pressed={active}
-                className={`flex h-6 w-6 items-center justify-center rounded-full transition-colors ${
+                className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full transition-colors sm:h-4.5 sm:w-4.5 ${
                   active ? "bg-[#A30D25]/15" : "hover:bg-[#242424]/10"
                 }`}
               >
@@ -283,7 +283,7 @@ export function VintageTelevision() {
                   aria-hidden="true"
                   className={`block rounded-full transition-all ${
                     active
-                      ? "h-2.5 w-2.5 bg-[#A30D25]"
+                      ? "h-2 w-2 bg-[#A30D25]"
                       : "h-1.5 w-1.5 bg-[#242424]/35"
                   }`}
                 />
@@ -294,27 +294,27 @@ export function VintageTelevision() {
 
         <span
           aria-hidden="true"
-          className="hidden h-4 w-px bg-[#242424]/15 sm:block"
+          className="hidden h-3.5 w-px shrink-0 bg-[#242424]/15 sm:block"
         />
 
         {/* Previous, Next, Play/Pause & Power controls */}
-        <div className="flex items-center gap-1">
+        <div className="flex shrink-0 items-center gap-1">
           <button
             type="button"
             onClick={goPrev}
             aria-label="Previous channel"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#242424]/15 bg-[#F0EAD2] text-[#242424] transition-colors hover:border-[#A30D25] hover:text-[#A30D25]"
+            className="inline-flex h-5 w-5 items-center justify-center rounded-full border border-[#242424]/15 bg-[#F0EAD2] text-[#242424] transition-colors hover:border-[#A30D25] hover:text-[#A30D25] sm:h-6 sm:w-6"
           >
-            <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+            <ChevronLeft className="h-3 w-3" aria-hidden="true" />
           </button>
 
           <button
             type="button"
             onClick={goNext}
             aria-label="Next channel"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#242424]/15 bg-[#F0EAD2] text-[#242424] transition-colors hover:border-[#A30D25] hover:text-[#A30D25]"
+            className="inline-flex h-5 w-5 items-center justify-center rounded-full border border-[#242424]/15 bg-[#F0EAD2] text-[#242424] transition-colors hover:border-[#A30D25] hover:text-[#A30D25] sm:h-6 sm:w-6"
           >
-            <ChevronRight className="h-4 w-4" aria-hidden="true" />
+            <ChevronRight className="h-3 w-3" aria-hidden="true" />
           </button>
 
           <button
@@ -333,12 +333,12 @@ export function VintageTelevision() {
                   ? "Pause auto-rotation"
                   : "Resume auto-rotation"
             }
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#242424]/15 bg-[#F0EAD2] text-[#242424] transition-colors hover:border-[#A30D25] hover:text-[#A30D25] disabled:cursor-not-allowed disabled:opacity-45"
+            className="inline-flex h-5 w-5 items-center justify-center rounded-full border border-[#242424]/15 bg-[#F0EAD2] text-[#242424] transition-colors hover:border-[#A30D25] hover:text-[#A30D25] disabled:cursor-not-allowed disabled:opacity-45 sm:h-6 sm:w-6"
           >
             {autoRotateActive ? (
-              <Pause className="h-3.5 w-3.5 text-[#A30D25]" aria-hidden="true" />
+              <Pause className="h-2.5 w-2.5 text-[#A30D25]" aria-hidden="true" />
             ) : (
-              <Play className="h-3.5 w-3.5" aria-hidden="true" />
+              <Play className="h-2.5 w-2.5" aria-hidden="true" />
             )}
           </button>
 
@@ -348,13 +348,13 @@ export function VintageTelevision() {
             aria-label={isPoweredOn ? "Turn TV off" : "Turn TV on"}
             aria-pressed={!isPoweredOn}
             title={isPoweredOn ? "Power off TV" : "Power on TV"}
-            className={`inline-flex h-8 w-8 items-center justify-center rounded-full border transition-colors ${
+            className={`inline-flex h-5 w-5 items-center justify-center rounded-full border transition-colors sm:h-6 sm:w-6 ${
               isPoweredOn
                 ? "border-[#242424]/15 bg-[#F0EAD2] text-[#A30D25] hover:border-[#A30D25] hover:bg-[#A30D25] hover:text-[#F0EAD2]"
                 : "border-[#A30D25] bg-[#A30D25] text-[#F0EAD2] hover:bg-[#7E0A1D]"
             }`}
           >
-            <Power className="h-3.5 w-3.5" aria-hidden="true" />
+            <Power className="h-2.5 w-2.5" aria-hidden="true" />
           </button>
         </div>
       </div>

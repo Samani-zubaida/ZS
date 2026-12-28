@@ -33,7 +33,7 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "Zubaida Samani | Full-Stack Developer",
+  title: "ZS",
   description:
     "Personal portfolio of Zubaida Samani — Computer Engineering diploma student and full-stack developer focused on software development and AI integrations.",
 };
