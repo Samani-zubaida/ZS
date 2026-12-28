@@ -1,26 +1,224 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-cream: #F0EAD2;
+  --color-cream-elevated: #F7F3E3;
+  --color-forest: #243B32;
+  --color-forest-deep: #192B24;
+  --color-sand: #D6C6AE;
+  --color-sand-soft: #E6DBC6;
+  --color-clay: #A98467;
+  --color-charcoal: #202020;
+  --color-muted: #4A4A42;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-cream: var(--color-cream);
+  --color-cream-elevated: var(--color-cream-elevated);
+  --color-forest: var(--color-forest);
+  --color-forest-deep: var(--color-forest-deep);
+  --color-sand: var(--color-sand);
+  --color-sand-soft: var(--color-sand-soft);
+  --color-clay: var(--color-clay);
+  --color-charcoal: var(--color-charcoal);
+  --color-muted: var(--color-muted);
+
+  --font-display: var(--font-bricolage), system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+  --font-serif: var(--font-playfair), Georgia, "Times New Roman", serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  background-color: var(--color-cream);
+  color: var(--color-charcoal);
+  scroll-padding-top: 1.5rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-cream);
+  color: var(--color-charcoal);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+/* High-contrast accessible focus ring */
+:where(a:any-link, button, input, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-clay);
+  outline-offset: 3px;
+}
+
+/* Skip link visually-hidden utility with focus reveal */
+.skip-link:not(:focus-within):not(:active) {
+  position: absolute;
+  clip-path: inset(50%);
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  white-space: nowrap;
+}
+
+/* Subtle architectural grid texture for light cream sections */
+.canvas-grid {
+  background-image:
+    linear-gradient(to right, rgb(36 59 50 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(36 59 50 / 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Subtle architectural grid texture for deep forest green sections */
+.forest-grid {
+  background-image:
+    linear-gradient(to right, rgb(240 234 210 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(240 234 210 / 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Subtle architectural grid texture for deep charcoal contact section */
+.charcoal-grid {
+  background-image:
+    linear-gradient(to right, rgb(240 234 210 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(240 234 210 / 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Orbital float animation opted in only when reduced motion is not preferred */
+@keyframes slow-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.orbit-spin {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: slow-spin 42s linear infinite;
+  }
+}
+
+.orbit-spin-reverse {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: slow-spin 56s linear infinite reverse;
+  }
+}
+
+/* Subtle retro CRT horizontal scanline overlay */
+.crt-scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgb(240 234 210 / 0.03) 0px,
+    rgb(240 234 210 / 0.03) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+}
+
+/* Brief CRT RF static interference burst during channel switching */
+@keyframes crt-static-shift {
+  0% {
+    background-position: 0 0, 0 0;
+  }
+  33% {
+    background-position: 18px -12px, 0 2px;
+  }
+  66% {
+    background-position: -14px 14px, 0 -2px;
+  }
+  100% {
+    background-position: 0 0, 0 0;
+  }
+}
+
+.crt-static-snow {
+  background-image:
+    repeating-radial-gradient(
+      circle at 17% 32%,
+      rgb(240 234 210 / 0.22) 0,
+      rgb(22 20 19 / 0.88) 1px,
+      rgb(240 234 210 / 0.14) 2px
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      rgb(240 234 210 / 0.16) 0px,
+      rgb(240 234 210 / 0.16) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+  background-size: 48px 48px, 100% 4px;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: crt-static-shift 0.14s steps(2) infinite;
+  }
+}
+
+/* Hide native scrollbar while preserving scroll, swipe, and drag interaction */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Reusable full-width responsive gutter system aligning every section to the same vertical guidelines */
+.section-gutter {
+  width: 100%;
+  padding-inline: 1rem;
+}
+
+.carousel-gutter {
+  width: 100%;
+  padding-inline: 1rem;
+  scroll-padding-inline-start: 1rem;
+}
+
+@media (min-width: 768px) {
+  .section-gutter {
+    padding-inline: 1.5rem;
+  }
+  .carousel-gutter {
+    padding-inline: 1.5rem;
+    scroll-padding-inline-start: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .section-gutter {
+    padding-inline: 2.5rem;
+  }
+  .carousel-gutter {
+    padding-inline: 2.5rem;
+    scroll-padding-inline-start: 2.5rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .section-gutter {
+    padding-inline: 3.5rem;
+  }
+  .carousel-gutter {
+    padding-inline: 3.5rem;
+    scroll-padding-inline-start: 3.5rem;
+  }
+}
+
+@media (min-width: 1536px) {
+  .section-gutter {
+    padding-inline: 5rem;
+  }
+  .carousel-gutter {
+    padding-inline: 5rem;
+    scroll-padding-inline-start: 5rem;
+  }
 }
